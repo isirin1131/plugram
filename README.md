@@ -7,6 +7,5 @@
 
 # 决策
 1. 单 app 统一管理 bot 实例，共用 SQLite，以 bot_id 区分，接入注入 bot-id 的 micro-service
-2. micro-service 尽量复用，不批量产出
-3. 加入微型事件总线，进而实现 handler 插件化，支持批量产出和冲突最小化
-4. 应支持注入公用外部服务和小 util
+2. micro-service 尽量复用，不批量产出，全局单例
+3. 为每个 bot-instance 加入微型事件总线，进而实现 handler 插件化，支持批量产出和冲突最小化，每个 handler 单独实例化
