@@ -1,0 +1,5 @@
+bots:
+  - bot_id: "my_bot"
+    token: "123456:ABC-YOUR-TOKEN-HERE"
+    plugins:
+      - start

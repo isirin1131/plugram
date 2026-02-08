@@ -1,4 +1,6 @@
 *.db
+bots.yaml
+/.claude
 
 
 # Byte-compiled / optimized / DLL files
