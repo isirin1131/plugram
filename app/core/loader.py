@@ -7,30 +7,30 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import yaml
-from aiogram import Bot, Dispatcher, Router
+from aiogram import Bot, Dispatcher
 
 from app.core.event_bus import EventBus
 from app.core.middleware import BotContextMiddleware, DatabaseMiddleware
+from app.plugins.base import Plugin
 
 logger = logging.getLogger(__name__)
 
 
-def load_plugin(name: str) -> Router:
-    """Import a plugin module and return its Router.
+def load_plugin(name: str) -> Plugin:
+    """Import a plugin module and return a fresh Plugin instance.
 
-    Raises ImportError if module not found or has no 'router' attribute.
+    The module must expose a ``plugin_class`` attribute that is a
+    Plugin subclass.  Each call returns a new instance with its own Router.
+
+    Raises ImportError if module not found or has no ``plugin_class``.
     """
     module = importlib.import_module(f'app.plugins.{name}')
-    if not hasattr(module, 'router'):
-        raise ImportError(
-            f"Plugin 'app.plugins.{name}' has no 'router' attribute"
-        )
-    router = module.router
-    if not isinstance(router, Router):
-        raise ImportError(
-            f"Plugin 'app.plugins.{name}'.router is not a Router instance"
-        )
-    return router
+    if not hasattr(module, 'plugin_class'):
+        raise ImportError( f"Plugin 'app.plugins.{name}' has no 'plugin_class' attribute")
+    cls = module.plugin_class
+    if not (isinstance(cls, type) and issubclass(cls, Plugin)):
+        raise ImportError( f"Plugin 'app.plugins.{name}'.plugin_class is not a Plugin subclass")
+    return cls()
 
 
 @dataclass(frozen=True)
@@ -80,15 +80,11 @@ class BotManager:
             dp.update.outer_middleware(DatabaseMiddleware())
             dp.update.outer_middleware( BotContextMiddleware(cfg.bot_id, event_bus))
 
-            # Load plugins
+            # Load plugins — each bot gets its own fresh instance
             for plugin_name in cfg.plugins:
-                module = importlib.import_module( f'app.plugins.{plugin_name}')
-                # Call setup() if plugin defines it
-                if hasattr(module, 'setup'):
-                    module.setup(event_bus)
-                    logger.info( '[%s] Plugin %r setup() called', cfg.bot_id, plugin_name,)
-                
-                dp.include_router(module.router)
+                plugin = load_plugin(plugin_name)
+                plugin.setup(event_bus)
+                dp.include_router(plugin.router)
                 logger.info( '[%s] Plugin %r loaded', cfg.bot_id, plugin_name)
 
             self._bots.append(bot)
