@@ -34,7 +34,7 @@ class StartPlugin(Plugin):
             user = User( tg_id=tg_id, username=username, language=message.from_user.language_code or 'en', bot_id=bot_id,)
             session.add(user)
             await session.flush()
-            logger.info('[%s] New user: tg_id=%d', bot_id, tg_id)
+            logger.debug('[%s] New user: tg_id=%d', bot_id, tg_id)
 
             await event_bus.emit( 'user_created', session=session, bot_id=bot_id, user=user,)
             await message.answer('Welcome!')

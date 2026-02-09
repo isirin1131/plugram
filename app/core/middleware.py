@@ -10,9 +10,6 @@ from aiogram.types import TelegramObject
 from app.core.event_bus import EventBus
 from app import database
 
-logger = logging.getLogger(__name__)
-
-
 class DatabaseMiddleware(BaseMiddleware):
     """Injects AsyncSession into handler data.  Opens a session per update, auto-commits on success, rolls back on exception.  """
 

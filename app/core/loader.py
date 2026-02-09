@@ -85,11 +85,11 @@ class BotManager:
                 plugin = load_plugin(plugin_name)
                 plugin.setup(event_bus)
                 dp.include_router(plugin.router)
-                logger.info( '[%s] Plugin %r loaded', cfg.bot_id, plugin_name)
+                logger.debug( '[%s] Plugin %r loaded', cfg.bot_id, plugin_name)
 
             self._bots.append(bot)
             self._dispatchers.append(dp)
-            logger.info('[%s] Bot configured', cfg.bot_id)
+            logger.debug('[%s] Bot configured', cfg.bot_id)
 
     async def start_all(self) -> None:
         """Start polling for all bots concurrently."""
