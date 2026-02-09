@@ -1,6 +1,5 @@
 """Aiogram middleware for database sessions and bot context injection."""
 
-import logging
 from collections.abc import Awaitable, Callable
 from typing import Any
 

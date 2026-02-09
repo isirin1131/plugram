@@ -21,5 +21,3 @@ class User(BaseModel):
     tg_id: Mapped[int] = mapped_column( BigInteger, nullable=False, index=True, comment="Telegram用户ID")
     # Telegram user name
     username: Mapped[str | None] = mapped_column( String(64), nullable=True, index=True, comment="Telegram用户名")
-    # 语言
-    language: Mapped[str] = mapped_column( String(10), nullable=False, default="en", comment="语言代码(ISO 639-1)")

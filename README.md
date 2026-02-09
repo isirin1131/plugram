@@ -10,7 +10,33 @@
 2. micro-service 尽量复用，不批量产出，全局单例
 3. 为每个 bot-instance 加入微型事件总线，进而实现 handler 插件化，支持批量产出和冲突最小化，每个 handler 单独实例化
 
-# 架构
+# 开发须知
+
+## 本地运行
+
+```bash
+# 1. 克隆 & 安装依赖
+git clone <repo-url> && cd ads-bot-pro
+uv sync
+
+# 2. 配置 bot
+cp bots.yaml.example bots.yaml
+# 编辑 bots.yaml，填入你的 bot token
+
+# 3. 编译 i18n 翻译文件
+uv run pybabel compile -d locales -D messages
+
+# 4. 数据库迁移
+uv run alembic upgrade head
+
+# 5. 启动
+uv run python main.py
+```
+
+> **注意**: `.po` 文件（翻译源文件）已提交到 git，`.pot` 和 `.mo` 是构建产物，需本地生成。
+> 详见 [docs/i18n_usage.md](docs/i18n_usage.md)。
+
+## 架构
 
 ```
 ┌─────────────────────────────────────────────────────┐

@@ -8,8 +8,10 @@ from pathlib import Path
 
 import yaml
 from aiogram import Bot, Dispatcher
+from aiogram.utils.i18n import SimpleI18nMiddleware
 
 from app.core.event_bus import EventBus
+from app.core.i18n import i18n
 from app.core.middleware import BotContextMiddleware, DatabaseMiddleware
 from app.plugins.base import Plugin
 
@@ -76,9 +78,12 @@ class BotManager:
             dp = Dispatcher()
             event_bus = EventBus()
 
-            # Register middleware (order matters: DB first, then context)
-            dp.update.outer_middleware(DatabaseMiddleware())
-            dp.update.outer_middleware( BotContextMiddleware(cfg.bot_id, event_bus))
+            # outer — locale needed before filters for lazy_gettext
+            dp.update.outer_middleware(SimpleI18nMiddleware(i18n=i18n))
+
+            # inner — only run when a message handler matches
+            dp.message.middleware(DatabaseMiddleware())
+            dp.message.middleware( BotContextMiddleware(cfg.bot_id, event_bus))
 
             # Load plugins — each bot gets its own fresh instance
             for plugin_name in cfg.plugins:

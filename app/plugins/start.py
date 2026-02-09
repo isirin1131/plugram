@@ -4,6 +4,7 @@ import logging
 
 from aiogram.filters import CommandStart
 from aiogram.types import Message
+from aiogram.utils.i18n import gettext as _
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -31,18 +32,18 @@ class StartPlugin(Plugin):
         user = result.scalar_one_or_none()
 
         if user is None:
-            user = User( tg_id=tg_id, username=username, language=message.from_user.language_code or 'en', bot_id=bot_id,)
+            user = User( tg_id=tg_id, username=username, bot_id=bot_id,)
             session.add(user)
             await session.flush()
             logger.debug('[%s] New user: tg_id=%d', bot_id, tg_id)
 
             await event_bus.emit( 'user_created', session=session, bot_id=bot_id, user=user,)
-            await message.answer('Welcome!')
+            await message.answer(_('Welcome!'))
         else:
             # Update username if changed
             if user.username != username:
                 user.username = username
-            await message.answer('Welcome back!')
+            await message.answer(_('Welcome back!'))
 
 
 plugin_class = StartPlugin
