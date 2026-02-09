@@ -5,6 +5,7 @@ from __future__ import annotations
 from abc import ABC
 
 from aiogram import Router
+from aiogram.fsm.scene import SceneRegistry
 
 from app.core.event_bus import EventBus
 
@@ -31,3 +32,6 @@ class Plugin(ABC):
 
     def setup(self, event_bus: EventBus) -> None:
         """Override to register EventBus listeners."""
+
+    def register_scenes(self, registry: SceneRegistry) -> None:
+        """Override to register Scene classes with the registry."""

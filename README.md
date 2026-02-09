@@ -188,6 +188,7 @@ def setup(self, event_bus):
 | **Formatting** | P1 ✅ | 直接用 `aiogram.utils.formatting`（`Bold`, `as_list`, `as_key_value` 等），不加封装 |
 | **Keyboard builder** | P0 | 广告 bot 必然有交互按钮 |
 | **Callback answer** | P0 | 用了 inline keyboard 就必须处理 callback |
+| **Scenes** | P0 ✅ | `SceneRegistry` + `SimpleEventIsolation`，多步对话流（创建广告、入门引导、支付） |
 | **Media group builder** | P1 | 批量发图/视频，广告投放常见场景 |
 | **Chat action sender** | P2 | "正在输入..." 指示器，锦上添花 |
 | **WebApp** | 不用 | Mini App 太重，与"投入资源少"矛盾 |

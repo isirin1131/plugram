@@ -8,6 +8,8 @@ from pathlib import Path
 
 import yaml
 from aiogram import Bot, Dispatcher
+from aiogram.fsm.scene import SceneRegistry
+from aiogram.fsm.storage.memory import SimpleEventIsolation
 from aiogram.utils.i18n import SimpleI18nMiddleware
 
 from app.core.event_bus import EventBus
@@ -75,20 +77,26 @@ class BotManager:
         load plugins, and call plugin setup() hooks."""
         for cfg in self._configs:
             bot = Bot(token=cfg.token)
-            dp = Dispatcher()
+            dp = Dispatcher(events_isolation=SimpleEventIsolation())
             event_bus = EventBus()
 
             # outer — locale needed before filters for lazy_gettext
             dp.update.outer_middleware(SimpleI18nMiddleware(i18n=i18n))
 
-            # inner — only run when a message handler matches
-            dp.message.middleware(DatabaseMiddleware())
-            dp.message.middleware( BotContextMiddleware(cfg.bot_id, event_bus))
+            # inner — only run when a handler matches
+            for event_type in (dp.message, dp.callback_query):
+                event_type.middleware(DatabaseMiddleware())
+                event_type.middleware(
+                    BotContextMiddleware(cfg.bot_id, event_bus))
+
+            # Scene infrastructure
+            scene_registry = SceneRegistry(dp)
 
             # Load plugins — each bot gets its own fresh instance
             for plugin_name in cfg.plugins:
                 plugin = load_plugin(plugin_name)
                 plugin.setup(event_bus)
+                plugin.register_scenes(scene_registry)
                 dp.include_router(plugin.router)
                 logger.debug( '[%s] Plugin %r loaded', cfg.bot_id, plugin_name)
 
