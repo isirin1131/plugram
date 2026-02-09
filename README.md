@@ -183,11 +183,11 @@ def setup(self, event_bus):
 
 | 工具 | 优先级 | 理由 |
 |---|---|---|
-| **i18n** | P0 | User.language 已就位，广告 bot 多语言是刚需 |
-| **Deep Linking** | P0 | 追踪来源、邀请码，广告投放核心链路 |
+| **i18n** | P0 ✅ | `SimpleI18nMiddleware`，用 tg 用户语言 |
+| **Deep Linking** | P0 ✅ | `CommandObject.args` 提取 payload，`create_start_link()` 生成链接，不加封装 |
+| **Formatting** | P1 ✅ | 直接用 `aiogram.utils.formatting`（`Bold`, `as_list`, `as_key_value` 等），不加封装 |
 | **Keyboard builder** | P0 | 广告 bot 必然有交互按钮 |
 | **Callback answer** | P0 | 用了 inline keyboard 就必须处理 callback |
-| **Formatting** | P1 | 广告内容排版 (bold/link/list) |
 | **Media group builder** | P1 | 批量发图/视频，广告投放常见场景 |
 | **Chat action sender** | P2 | "正在输入..." 指示器，锦上添花 |
 | **WebApp** | 不用 | Mini App 太重，与"投入资源少"矛盾 |
