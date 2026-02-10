@@ -14,12 +14,11 @@ import logging
 from aiogram.filters import CommandObject, CommandStart
 from aiogram.types import Message
 from aiogram.utils.i18n import gettext as _
-from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.event_bus import EventBus
-from app.models.user import User
 from app.plugins.base import Plugin
+from app.services.user import user_service
 
 logger = logging.getLogger(__name__)
 
@@ -30,26 +29,31 @@ class StartPlugin(Plugin):
     def register_handlers(self) -> None:
         self.router.message.register(self.cmd_start, CommandStart())
 
-    async def cmd_start( self, message: Message, command: CommandObject, session: AsyncSession, bot_id: str, event_bus: EventBus,) -> None:
+    async def cmd_start(
+        self,
+        message: Message,
+        command: CommandObject,
+        session: AsyncSession,
+        bot_id: str,
+        event_bus: EventBus,
+    ) -> None:
         """Handle /start — create user if new, otherwise welcome back."""
         tg_id = message.from_user.id
         username = message.from_user.username
         payload = command.args  # deep link payload, None if absent
 
-        result = await session.execute( select(User).where(User.tg_id == tg_id, User.bot_id == bot_id))
-        user = result.scalar_one_or_none()
+        user, created = await user_service.get_or_create(
+            session, bot_id, tg_id, username,
+        )
 
-        if user is None:
-            user = User(tg_id=tg_id, username=username, bot_id=bot_id)
-            session.add(user)
-            await session.flush()
+        if created:
             logger.debug('[%s] New user: tg_id=%d payload=%s', bot_id, tg_id, payload)
-
-            await event_bus.emit( 'user_created', session=session, bot_id=bot_id, user=user, payload=payload,)
+            await event_bus.emit(
+                'user_created',
+                session=session, bot_id=bot_id, user=user, payload=payload,
+            )
             await message.answer(_('Welcome!'))
         else:
-            if user.username != username:
-                user.username = username
             await message.answer(_('Welcome back!'))
 
 

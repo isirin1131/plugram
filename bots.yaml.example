@@ -1,5 +1,23 @@
 bots:
-  - bot_id: "my_bot"
-    token: "123456:ABC-YOUR-TOKEN-HERE"
+  # Full-featured ad bot — all example plugins
+  - bot_id: "@ad_bot_full"
+    token: "YOUR_TOKEN_1"
     plugins:
       - start
+      - referral
+      - faq
+      - ad_create
+
+  # FAQ-only bot
+  - bot_id: "@faq_bot"
+    token: "YOUR_TOKEN_2"
+    plugins:
+      - start
+      - faq
+
+  # Referral-tracking bot
+  - bot_id: "@referral_bot"
+    token: "YOUR_TOKEN_3"
+    plugins:
+      - start
+      - referral

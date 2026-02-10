@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-02-09 16:45+0800\n"
-"PO-Revision-Date: 2026-02-09 16:45+0800\n"
+"POT-Creation-Date: 2026-02-10 16:06+0800\n"
+"PO-Revision-Date: 2026-02-10 16:06+0800\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh\n"
 "Language-Team: zh <LL@li.org>\n"
@@ -18,11 +18,88 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: app/plugins/start.py:41
+#: app/plugins/ad_create.py:26
+msgid ""
+"Let's create an ad!\n"
+"Send me the title:"
+msgstr ""
+"开始创建广告！\n"
+"请发送标题："
+
+#: app/plugins/ad_create.py:34
+msgid "Got it. Now send the description:"
+msgstr "收到。现在请发送描述："
+
+#: app/plugins/ad_create.py:41
+msgid "Confirm"
+msgstr "确认"
+
+#: app/plugins/ad_create.py:42
+msgid "Cancel"
+msgstr "取消"
+
+#: app/plugins/ad_create.py:45
+#, python-brace-format
+msgid ""
+"Title: {title}\n"
+"Description: {desc}\n"
+"\n"
+"Publish this ad?"
+msgstr ""
+"标题：{title}\n"
+"描述：{desc}\n"
+"\n"
+"发布此广告？"
+
+#: app/plugins/ad_create.py:70
+msgid "Ad published!"
+msgstr "广告已发布！"
+
+#: app/plugins/ad_create.py:76
+msgid "Ad creation cancelled."
+msgstr "广告创建已取消。"
+
+#: app/plugins/echo.py:21
+#, python-brace-format
+msgid "You said: {text}"
+msgstr "你说了：{text}"
+
+#: app/plugins/faq.py:30
+msgid "What is this bot?"
+msgstr "这个机器人是什么？"
+
+#: app/plugins/faq.py:31
+msgid "How to use?"
+msgstr "如何使用？"
+
+#: app/plugins/faq.py:32
+msgid "Contact support"
+msgstr "联系客服"
+
+#: app/plugins/faq.py:34
+msgid "Choose a question:"
+msgstr "请选择一个问题："
+
+#: app/plugins/faq.py:39
+msgid "This bot is built with ads-bot-pro plugin framework."
+msgstr "此机器人基于 ads-bot-pro 插件框架构建。"
+
+#: app/plugins/faq.py:40
+msgid "Send /start to begin, then explore available commands."
+msgstr "发送 /start 开始，然后探索可用命令。"
+
+#: app/plugins/faq.py:41
+msgid "Contact @admin for support."
+msgstr "联系 @admin 获取支持。"
+
+#: app/plugins/faq.py:43
+msgid "Unknown topic."
+msgstr "未知主题。"
+
+#: app/plugins/start.py:55
 msgid "Welcome!"
 msgstr "欢迎！"
 
-#: app/plugins/start.py:46
+#: app/plugins/start.py:57
 msgid "Welcome back!"
 msgstr "欢迎回来！"
-

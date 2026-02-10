@@ -1,14 +1,16 @@
-# ads-bot-pro
-插件式快速开发带持久化功能的 tg-bot，统一管理
+# Plugram
 
-# 需求
-- up: 持久化 + 复杂功能的 bot，相似而不相同，批量生产
-- down: 不需要高可用，不需要长线运营，投入资源少
+A plugin-based Telegram bot framework built on aiogram3. Manage multiple bots from one codebase with modular plugins, event-driven communication, i18n support, and YAML-driven configuration.
 
-# 决策
-1. 单 app 统一管理 bot 实例，共用 SQLite，以 bot_id 区分，接入注入 bot-id 的 micro-service
-2. micro-service 尽量复用，不批量产出，全局单例
-3. 为每个 bot-instance 加入微型事件总线，进而实现 handler 插件化，支持批量产出和冲突最小化，每个 handler 单独实例化
+## Features
+
+- **Multi-bot management** — Run multiple Telegram bot instances from a single application, each with its own plugin combination
+- **Plugin architecture** — Mix and match reusable plugins (ad creation, referral tracking, FAQ, etc.) per bot via YAML config
+- **Event bus** — Loose coupling between plugins through per-bot event systems
+- **Service layer** — Shared, singleton business logic with bot-level data isolation
+- **i18n** — Built-in internationalization via aiogram's `SimpleI18nMiddleware`
+- **SQLite persistence** — Lightweight storage with Alembic migrations and Snowflake ID generation
+- **Scene-based flows** — Multi-step conversation wizards using aiogram's Scene framework
 
 # 开发须知
 
@@ -16,7 +18,7 @@
 
 ```bash
 # 1. 克隆 & 安装依赖
-git clone <repo-url> && cd ads-bot-pro
+git clone <repo-url> && cd plugram
 uv sync
 
 # 2. 配置 bot
